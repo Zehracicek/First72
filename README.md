@@ -6,7 +6,7 @@ Package: `com.first72` · Min SDK 26 · Target / compile SDK 37
 
 ## Screens
 
-English UI on a Pixel emulator, filled with the fictional sample household: Elif, four family members, 12 of 16 checklist items, and 11 of 18 kit items. This device has no Gemini Nano 4 model, so the assistant shows the real fallback: on-device unavailable, cloud when the network is up.
+English UI on a Pixel emulator, filled with the fictional sample household: Zehra Çiçek, four family members, 12 of 16 checklist items, and 11 of 18 kit items. This device has no Gemini Nano 4 model, so the assistant shows the real fallback: on-device unavailable, cloud when the network is up.
 
 <table>
   <tr>
@@ -99,7 +99,7 @@ Open **First72** on the emulator or device. Use Settings → Language to switch 
 
 ## Demo notes
 
-A fresh install with empty on-device stores receives one fictional sample household so the screens are not blank: display name **Elif**, a Kadıköy family plan, 12 of 16 checklist items, and 11 of 18 kit items. Phone numbers use a `000` pattern. The plan notes say it is not a real family. If any local name, plan, checklist, or kit data already exists, nothing is overwritten.
+A fresh install with empty on-device stores receives one fictional sample household so the screens are not blank: display name **Zehra Çiçek**, a Kadıköy family plan, 12 of 16 checklist items, and 11 of 18 kit items. Phone numbers use a `000` pattern. The plan notes say it is not a real family. If any local name, plan, checklist, or kit data already exists, nothing is overwritten.
 
 Suggested honest demo flow:
 

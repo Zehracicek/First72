@@ -5,13 +5,13 @@ package com.first72.data
  * Phone numbers use a reserved-looking 000 pattern and are not real contacts.
  */
 object DemoSampleData {
-    const val DISPLAY_NAME = "Elif"
+    const val DISPLAY_NAME = "Zehra Çiçek"
 
     fun familyPlan(): FamilyEmergencyPlan = FamilyEmergencyPlan(
         members = listOf(
             FamilyMember(
-                id = "sample-elif",
-                name = "Elif Yılmaz",
+                id = "sample-zehra",
+                name = "Zehra Çiçek",
                 relationship = FamilyRelationship.Self,
                 phone = "0532 000 11 01",
                 notes = "Keeps the go-bag by the apartment door.",
@@ -28,7 +28,7 @@ object DemoSampleData {
                 name = "Deniz Yılmaz",
                 relationship = FamilyRelationship.Child,
                 phone = "",
-                notes = "Age 8. Blue inhaler is in the go-bag front pocket. School releases only to Elif or Kerem.",
+                notes = "Age 8. Blue inhaler is in the go-bag front pocket. School releases only to Zehra or Kerem.",
             ),
             FamilyMember(
                 id = "sample-ayse",
@@ -52,7 +52,7 @@ object DemoSampleData {
             outOfAreaName = "Leyla Demir",
             outOfAreaPhone = "0312 000 11 05",
             preferredMethod = "Text first, then a phone call. Do not count on social media.",
-            schoolWorkNotes = "Deniz's school and Kerem's office both have Elif and Kerem as contacts.",
+            schoolWorkNotes = "Deniz's school and Kerem's office both have Zehra and Kerem as contacts.",
             otherInstructions = "Call Leyla in Ankara to say you are safe, then go to the meeting point.",
         ),
         emergencyNotes = "Sample household for the First72 demo — not a real family. " +
