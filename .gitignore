@@ -1,0 +1,78 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle
+.gradle/
+**/build/
+build/
+
+# Local configuration (SDK path — machine-specific)
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+.idea/deviceManager.xml
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# NDK / native
+.externalNativeBuild/
+.cxx/
+obj/
+
+# Captures / profiling
+captures/
+*.hprof
+
+# Signing / keystores (never commit)
+*.jks
+*.keystore
+*.p12
+
+# Secrets and env (never commit App Check tokens or private keys)
+.env
+.env.*
+*.pem
+secrets/
+**/secrets.*
+*appcheck*token*
+*debug*token*.txt
+*debug*token*.md
+
+# Crashlytics / misc local
+crashlytics.properties
+com_crashlytics_export_strings.xml
+crashlytics-build.properties
+fabric.properties
+
+# Emulator / smoke dumps left in project root
+ui-*.xml
+settings-ui.xml
+*.log
+tools/_launcher_shot/

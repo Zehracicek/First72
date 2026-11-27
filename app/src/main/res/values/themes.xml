@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Post-splash / in-app window theme -->
+    <style name="Theme.First72" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/soft_background</item>
+        <item name="android:navigationBarColor">@color/card_white</item>
+        <item name="android:windowBackground">@color/soft_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Android 12+ Splash Screen API. Centered mark only, no extra animation. -->
+    <style name="Theme.First72.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/card_white</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="android:windowBackground">@drawable/bg_splash_window</item>
+        <item name="postSplashScreenTheme">@style/Theme.First72</item>
+    </style>
+</resources>

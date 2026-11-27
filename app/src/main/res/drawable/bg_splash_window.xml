@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat handoff behind the system splash. Matches the app's navy-tinted surface. No slogan or illustration. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/soft_background" />
+</shape>

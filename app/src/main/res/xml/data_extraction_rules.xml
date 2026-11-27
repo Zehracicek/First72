@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cloud backup / transfer rules (API 31+). Keep Family Emergency Plan on-device only.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude
+            domain="file"
+            path="datastore/first72_family_plan.preferences_pb" />
+    </cloud-backup>
+</data-extraction-rules>

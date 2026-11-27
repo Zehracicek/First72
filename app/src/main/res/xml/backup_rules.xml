@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Autobackup rules (API < 31). Exclude Family Emergency Plan DataStore so household
+  PII is not copied to cloud backup. Other app data follows platform defaults.
+-->
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="datastore/first72_family_plan.preferences_pb" />
+</full-backup-content>
