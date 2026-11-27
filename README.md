@@ -4,6 +4,27 @@ Android (Kotlin + Jetpack Compose) preparedness companion for the **first 72 hou
 
 Package: `com.first72` · Min SDK 26 · Target / compile SDK 37
 
+## Screens
+
+English UI on a Pixel emulator. This device has no Gemini Nano 4 model, so the assistant shows the real fallback: on-device unavailable, cloud when the network is up.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="180" alt="Home"><br><b>Home</b></td>
+    <td align="center"><img src="docs/screenshots/guides.png" width="180" alt="Emergency guides"><br><b>Guides</b></td>
+    <td align="center"><img src="docs/screenshots/guide-earthquake.png" width="180" alt="Earthquake guide"><br><b>Earthquake</b></td>
+    <td align="center"><img src="docs/screenshots/checklist.png" width="180" alt="Preparedness checklist"><br><b>Checklist</b></td>
+    <td align="center"><img src="docs/screenshots/emergency-kit.png" width="180" alt="Emergency kit"><br><b>Kit</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/first-72-hours.png" width="180" alt="First 72 hours"><br><b>First 72 hours</b></td>
+    <td align="center"><img src="docs/screenshots/family-plan.png" width="180" alt="Family plan"><br><b>Family plan</b></td>
+    <td align="center"><img src="docs/screenshots/sos.png" width="180" alt="Emergency SOS"><br><b>SOS</b></td>
+    <td align="center"><img src="docs/screenshots/assistant.png" width="180" alt="Hybrid AI assistant"><br><b>AI assistant</b></td>
+    <td align="center"><img src="docs/screenshots/settings.png" width="180" alt="Settings"><br><b>Settings</b></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Home** — preparedness progress, hazard shortcuts, SOS entry
