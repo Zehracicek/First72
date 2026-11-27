@@ -6,7 +6,7 @@ Package: `com.first72` · Min SDK 26 · Target / compile SDK 37
 
 ## Screens
 
-English UI on a Pixel emulator. This device has no Gemini Nano 4 model, so the assistant shows the real fallback: on-device unavailable, cloud when the network is up.
+English UI on a Pixel emulator, filled with the fictional sample household: Elif, four family members, 12 of 16 checklist items, and 11 of 18 kit items. This device has no Gemini Nano 4 model, so the assistant shows the real fallback: on-device unavailable, cloud when the network is up.
 
 <table>
   <tr>
