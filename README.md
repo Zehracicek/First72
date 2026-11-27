@@ -99,7 +99,7 @@ Open **First72** on the emulator or device. Use Settings → Language to switch 
 
 ## Demo notes
 
-A fresh install with empty on-device stores receives one fictional sample household so the screens are not blank: display name **Zehra Çiçek**, a Kadıköy family plan, 12 of 16 checklist items, and 11 of 18 kit items. Phone numbers use a `000` pattern. The plan notes say it is not a real family. If any local name, plan, checklist, or kit data already exists, nothing is overwritten.
+A fresh install with empty on-device stores receives one fictional sample household so the screens are not blank: display name **Zehra Çiçek**, a Kadıköy family plan, 12 of 16 checklist items, and 11 of 18 kit items. Phone fields are short placeholders (`1111`, `2222`, `4444`, `5555`), not real numbers. The plan notes say it is not a real family. If any local name, plan, checklist, or kit data already exists, nothing is overwritten.
 
 Suggested honest demo flow:
 

@@ -10,6 +10,9 @@ class DemoSampleDataTest {
         val plan = DemoSampleData.familyPlan()
         assertEquals(100, FamilyPlanCompletion.percent(plan))
         assertTrue(plan.emergencyNotes.contains("not a real family"))
+        val phones = plan.members.map { it.phone }.filter { it.isNotBlank() } + plan.communication.outOfAreaPhone
+        assertEquals(listOf("1111", "2222", "4444", "5555"), phones)
+        assertTrue(phones.none { it.startsWith("05") || it.startsWith("03") })
     }
 
     @Test

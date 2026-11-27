@@ -2,7 +2,7 @@ package com.first72.data
 
 /**
  * Fictional household used only to fill an empty install.
- * Phone numbers use a reserved-looking 000 pattern and are not real contacts.
+ * Phone fields are short placeholders, not real numbers.
  */
 object DemoSampleData {
     const val DISPLAY_NAME = "Zehra Çiçek"
@@ -13,14 +13,14 @@ object DemoSampleData {
                 id = "sample-zehra",
                 name = "Zehra Çiçek",
                 relationship = FamilyRelationship.Self,
-                phone = "0532 000 11 01",
+                phone = "1111",
                 notes = "Keeps the go-bag by the apartment door.",
             ),
             FamilyMember(
                 id = "sample-kerem",
                 name = "Kerem Yılmaz",
                 relationship = FamilyRelationship.Spouse,
-                phone = "0532 000 11 02",
+                phone = "2222",
                 notes = "Works in Karaköy. Leaves on foot if transit stops.",
             ),
             FamilyMember(
@@ -34,7 +34,7 @@ object DemoSampleData {
                 id = "sample-ayse",
                 name = "Ayşe Demir",
                 relationship = FamilyRelationship.Parent,
-                phone = "0532 000 11 04",
+                phone = "4444",
                 notes = "Grandmother. Lives two streets away. Needs help on stairs.",
             ),
         ),
@@ -50,7 +50,7 @@ object DemoSampleData {
         ),
         communication = CommunicationPlanDetail(
             outOfAreaName = "Leyla Demir",
-            outOfAreaPhone = "0312 000 11 05",
+            outOfAreaPhone = "5555",
             preferredMethod = "Text first, then a phone call. Do not count on social media.",
             schoolWorkNotes = "Deniz's school and Kerem's office both have Zehra and Kerem as contacts.",
             otherInstructions = "Call Leyla in Ankara to say you are safe, then go to the meeting point.",
@@ -74,6 +74,17 @@ object DemoSampleData {
         "chk_d_water",
         "chk_a_injuries",
         "chk_a_hazards",
+    )
+
+    /**
+     * Old sample values that looked like real Turkish numbers.
+     * Replaced in place so an already seeded demo does not keep them.
+     */
+    val retiredPhones: Map<String, String> = mapOf(
+        "0532 000 11 01" to "1111",
+        "0532 000 11 02" to "2222",
+        "0532 000 11 04" to "4444",
+        "0312 000 11 05" to "5555",
     )
 
     /** Packed go-bag pieces. Radio, power bank, and cash are still missing. 11 of 18. */

@@ -21,7 +21,9 @@ class First72Application : Application() {
         appScope.launch {
             try {
                 UserPreferencesStore(this@First72Application).ensureLanguageInitialized()
-                DemoSampleSeeder(this@First72Application).seedIfEmpty()
+                val seeder = DemoSampleSeeder(this@First72Application)
+                seeder.seedIfEmpty()
+                seeder.replaceRetiredSamplePhones()
             } catch (error: Exception) {
                 Log.w("First72Application", "Startup preferences failed (non-fatal)", error)
             }

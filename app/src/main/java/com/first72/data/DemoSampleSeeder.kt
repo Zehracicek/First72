@@ -28,4 +28,24 @@ class DemoSampleSeeder(private val context: Context) {
         checks.replaceAll(CheckedItemsStore.NAMESPACE_CHECKLIST, DemoSampleData.checklistIds)
         checks.replaceAll(CheckedItemsStore.NAMESPACE_KIT, DemoSampleData.kitIds)
     }
+
+    /** Swaps only the old sample phone strings. Any other number the user typed stays. */
+    suspend fun replaceRetiredSamplePhones() {
+        val plans = FamilyPlanStore(context)
+        val plan = plans.plan.first()
+        val members = plan.members.map { member ->
+            val next = DemoSampleData.retiredPhones[member.phone] ?: return@map member
+            member.copy(phone = next)
+        }
+        val outOfArea = DemoSampleData.retiredPhones[plan.communication.outOfAreaPhone]
+            ?: plan.communication.outOfAreaPhone
+        val changed = members != plan.members || outOfArea != plan.communication.outOfAreaPhone
+        if (!changed) return
+        plans.save(
+            plan.copy(
+                members = members,
+                communication = plan.communication.copy(outOfAreaPhone = outOfArea),
+            ),
+        )
+    }
 }
