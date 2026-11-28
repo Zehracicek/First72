@@ -3,27 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>First72 — try the demo</title>
-  <meta name="description" content="Try First72 in the browser. No install. Sample household, offline guides, checklist, kit, family plan, and SOS. The live AI model stays in the Android app.">
-  <link rel="stylesheet" href="try.css">
+  <title>First72 — Android preparedness app</title>
+  <meta name="description" content="First72 is an Android app for the first 72 hours after an emergency. Offline guides, an on-device family plan, SOS dialer handoff, and Firebase AI Logic. On-device Gemini Nano 4 has not been verified on a device for this project.">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <div class="page">
-    <section class="intro">
-      <p class="kicker" id="kicker"></p>
-      <h1>First<span>72</span></h1>
-      <p class="lead" id="lead"></p>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="lang-en" data-lang="en">English</button>
-        <button type="button" id="lang-tr" data-lang="tr">Türkçe</button>
-      </div>
-      <p class="note" id="note"></p>
-    </section>
-    <div class="phone-wrap">
-      <div class="phone" id="phone"></div>
+  <header class="site">
+    <div class="wrap bar">
+      <p class="wordmark">First<span>72</span></p>
+      <nav aria-label="Page">
+        <a href="#screens">Screens</a>
+        <a href="#features">Features</a>
+        <a href="#ai">Hybrid AI</a>
+        <a href="https://github.com/Zehracicek/First72">Source</a>
+      </nav>
     </div>
-  </div>
-  <script src="try-data.js"></script>
-  <script src="try.js"></script>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">Android app · Kotlin · Jetpack Compose</p>
+      <h1>First72</h1>
+      <p class="lede">A preparedness companion for the first 72 hours after an emergency. Guides, checklists, the family plan, and SOS helpers work from content stored on the phone. The assistant calls Firebase AI Logic. It does not invent model replies.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Zehracicek/First72">GitHub repository</a>
+        <a class="secondary" href="#recording">Screen recording</a>
+      </div>
+      <div class="note">
+        <strong>This website is a project page, not the app.</strong>
+        It does not install First72, run the model, store a family plan, or place a call. The phone frames below are screenshots of the Android UI. There is no interactive copy of the app on this site.
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <h2>Screens</h2>
+      <p>English UI on a Pixel emulator. The phone was filled with the fictional sample household: Zehra Çiçek, four family members, 12 of 16 checklist items, and 11 of 18 kit items. That device has no Gemini Nano 4 model, so the assistant screenshot shows on-device unavailable and the cloud fallback. It is not a verified on-device inference.</p>
+      <div class="grid">
+        <figure class="shot">
+          <img src="screenshots/home.png" width="180" alt="First72 home screen showing Zehra Çiçek, 75 percent preparedness, and shortcuts to the assistant, guides, family plan, and 112.">
+          <figcaption><b>Home</b> Checklist progress and shortcuts</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/guides.png" width="180" alt="Emergency guides list in the First72 Android app.">
+          <figcaption><b>Guides</b> Bundled offline guides</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/guide-earthquake.png" width="180" alt="Earthquake guide with before, during, and after steps.">
+          <figcaption><b>Earthquake</b> Before, during, and after</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/checklist.png" width="180" alt="Preparedness checklist stored on the device.">
+          <figcaption><b>Checklist</b> 16 on-device checks</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/emergency-kit.png" width="180" alt="Emergency kit checklist in the First72 Android app.">
+          <figcaption><b>Kit</b> 18 go-bag items</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/first-72-hours.png" width="180" alt="First 72 hours priorities: water, food, shelter, health, and communication.">
+          <figcaption><b>First 72 hours</b> Five priorities</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/family-plan.png" width="180" alt="Family plan for the fictional sample household, stored only on the device.">
+          <figcaption><b>Family plan</b> On this device only</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/sos.png" width="180" alt="SOS screen with a 112 dialer button, safety index 68 percent, and Türkiye as the emergency country. The copy says the app only opens the dialer.">
+          <figcaption><b>SOS</b> Opens the dialer. Does not call.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/assistant.png" width="180" alt="AI assistant showing Auto on-device selected and the text that the on-device model is unavailable on this device. Nano 4 is described as requiring a supported physical device.">
+          <figcaption><b>Assistant</b> On-device unavailable on this device</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/settings.png" width="180" alt="Settings with profile Zehra Çiçek, six language chips, and emergency country set to Türkiye, separate from language.">
+          <figcaption><b>Settings</b> Language and emergency country are separate</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>What the Android app implements</h2>
+      <div class="features">
+        <article class="card">
+          <h3>Offline guides, checklist, and kit</h3>
+          <p>Five guides ship inside the app: earthquake, flood, fire, power outage, and the first 72 hours. Each guide has Before, During, and After steps. The checklist has 16 items and the kit has 18. Checked state is stored with DataStore on the device. No network is required to read them.</p>
+        </article>
+        <article class="card">
+          <h3>First 72 hours and Offline Center</h3>
+          <p>First 72 Hours lists water, food, shelter, health, and communication, and opens the matching guide. Offline Center shows the bundled guide, checklist, and kit counts. Its refresh button updates a local timestamp. It does not download anything.</p>
+        </article>
+        <article class="card">
+          <h3>Family plan</h3>
+          <p>Members, two meeting points, an out-of-area contact, and notes are saved only on the device. The screen states that names are typed in. The app does not request contact permission and does not read the phone’s contacts. Assistant requests do not include this plan.</p>
+        </article>
+        <article class="card">
+          <h3>SOS</h3>
+          <p>The safety index is the average of checklist completion and kit completion. Holding the control, or the 112 button, asks for confirmation and then opens the phone dialer with <code>ACTION_DIAL</code>. First72 does not place the call and does not send SMS. Check-in writes a local timestamp. The SOS screen says there is no location. The manifest requests no location permission.</p>
+        </article>
+        <article class="card">
+          <h3>Emergency number</h3>
+          <p>Language and emergency country are separate settings. Only Türkiye has a verified number in the app, 112. For Other, the person types a number. The app does not invent emergency numbers for other countries.</p>
+        </article>
+        <article class="card">
+          <h3>Settings</h3>
+          <p>Display name, theme (Light or System), and six languages: English, Turkish, Spanish, French, German, and Arabic. Arabic uses right-to-left layout. A notifications switch is stored on the device only. The app does not schedule system notifications. Developer tools can run a cloud inference test, an HTTPS debug check, and on-device readiness labels. Those labels do not turn an unavailable model into a success.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <h2>Hybrid AI</h2>
+      <p>The assistant is implemented with the Firebase AI Logic hybrid Android APIs, not a second custom client and not scripted answers.</p>
+      <div class="split">
+        <article class="card implemented">
+          <h3>Implemented in the app</h3>
+          <ul>
+            <li>Firebase BoM 35.2.0, <code>firebase-ai</code>, and <code>firebase-ai-ondevice</code> 16.0.0-beta08.</li>
+            <li>Mode chips: Auto on-device, Prefer cloud, On-device only, and Cloud only. Auto on-device uses <code>InferenceMode.PREFER_ON_DEVICE</code>.</li>
+            <li>On-device requests use <code>OnDeviceModelOption.PREVIEW</code>, the Gemini Nano 4 category. <code>STABLE</code> is not used.</li>
+            <li>The cloud model name in the app is <code>gemini-4-hydrogen</code>.</li>
+            <li>When a reply arrives, the UI reads <code>inferenceSource</code> and can show Mode used: On-device or Cloud.</li>
+            <li>Prefer-on-device is allowed to fall back to cloud when the on-device model is unavailable. Chat is not blocked on readiness.</li>
+            <li>The system instruction asks the model to reply in the language chosen in Settings.</li>
+            <li>Debug builds can use App Check debug tokens registered in the Firebase console. Release builds do not attach Play Integrity.</li>
+          </ul>
+        </article>
+        <article class="card unverified">
+          <h3>Not verified on a device</h3>
+          <ul>
+            <li>A successful Gemini Nano 4 / on-device turn has not been verified for this project. No enrolled device was available to record <code>Mode used: On-device</code>.</li>
+            <li>The assistant screenshot is the honest unavailable state. AICore did not report a usable on-device model, so Auto on-device uses cloud when the network allows it.</li>
+            <li>Seeing a cloud reply, or seeing the PREVIEW option in code, is not a Nano 4 demonstration.</li>
+            <li>On-device inference still requires a supported physical device and AICore Developer Preview enrollment.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <h2>Stack</h2>
+      <table>
+        <thead>
+          <tr><th>Piece</th><th>In this project</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>App</td><td>Kotlin, Jetpack Compose, Navigation, Material 3. Package <code>com.first72</code>. Version 1.0.</td></tr>
+          <tr><td>SDK</td><td>Min 26. Compile and target 37. Java 11.</td></tr>
+          <tr><td>Local storage</td><td>DataStore Preferences for the profile, checklist, kit, family plan, and check-in.</td></tr>
+          <tr><td>AI</td><td>Firebase AI Logic hybrid APIs, as listed above.</td></tr>
+          <tr><td>License</td><td>Apache License 2.0. Copyright 2026 Zehra Çiçek.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="sample">
+      <h2>Sample household in the screenshots</h2>
+      <p>An empty install can be seeded once with a fictional household so the screens are not blank: display name Zehra Çiçek, a Kadıköy plan, 12 of 16 checklist items, and 11 of 18 kit items. Phone fields are the placeholders 1111, 2222, 4444, and 5555. The plan notes say it is not a real family. Existing local data is not overwritten.</p>
+    </section>
+
+    <section class="section" id="recording">
+      <h2>Screen recording</h2>
+      <p>This file is a recording of the Android app. It is not a browser version of First72, and it is not evidence that Gemini Nano 4 ran on a device.</p>
+      <video controls preload="metadata" src="demo/first72-demo.mp4">
+        <a href="demo/first72-demo.mp4">Download the screen recording</a>
+      </video>
+    </section>
+
+    <section class="section" id="limits">
+      <h2>Limits worth stating</h2>
+      <div class="note">
+        <ul>
+          <li>There is no web app. Guides on this page are pictures of the Android UI.</li>
+          <li>SOS never auto-dials. Location is not collected.</li>
+          <li>The notifications switch does not post system notifications.</li>
+          <li>Release builds do not integrate Play Integrity.</li>
+          <li>On-device Nano 4 inference is wired up and not yet shown on an enrolled device.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>First72 · <a href="https://github.com/Zehracicek/First72">github.com/Zehracicek/First72</a></p>
+  </footer>
 </body>
 </html>
